@@ -18,10 +18,9 @@ Single source of truth for generating and maintaining this project's Playwright 
 - Use `test.describe()` to group tests and `test.beforeEach()` for shared setup. Add comments only to explain non-obvious intent.
 - Do not use `page.waitForNavigation()`, `page.waitForLoadState()`, `page.waitForTimeout()`, or `page.evaluate()`. Prefer Playwright's auto-waiting, explicit assertions, and APIs. Do not create duplicate page objects for similar pages or leave `test.only()` in committed code.
 - Use available page object classes.
-- Create a new page object class only if the page does not exist.
+- Create a new page object class under pages/ only if the page does not exist.
 - Created test spec files must contain only tests as per the Page Object Model (POM) standard.
 - Do not update other instructions or something else.
-
 
 ## Evidence and Verification
 
@@ -68,7 +67,9 @@ export class InventoryPage extends BasePage {
   }
 
   async sortProducts(order: ProductSort): Promise<void> {
-    await this.page.locator('[data-test="product-sort-container"]').selectOption(order);
+    await this.page
+      .locator('[data-test="product-sort-container"]')
+      .selectOption(order);
   }
 }
 ```
@@ -106,7 +107,10 @@ import { test, expect } from "../fixtures/test";
 import { users } from "./data/users";
 
 test.describe("Authentication", () => {
-  test("standard user can sign in and log out", async ({ loginPage, inventoryPage }) => {
+  test("standard user can sign in and log out", async ({
+    loginPage,
+    inventoryPage,
+  }) => {
     await loginPage.goto();
     await loginPage.login(users.standard.username, users.standard.password);
     await expect(inventoryPage.title).toHaveText("Products");
@@ -132,7 +136,10 @@ export const users = {
   standard: { username: "standard_user", password: "secret_sauce" },
   lockedOut: { username: "locked_out_user", password: "secret_sauce" },
   problem: { username: "problem_user", password: "secret_sauce" },
-  performanceGlitch: { username: "performance_glitch_user", password: "secret_sauce" },
+  performanceGlitch: {
+    username: "performance_glitch_user",
+    password: "secret_sauce",
+  },
   error: { username: "error_user", password: "secret_sauce" },
   visual: { username: "visual_user", password: "secret_sauce" },
 };
@@ -169,7 +176,9 @@ test("login fails with invalid credentials", async ({ loginPage }) => {
   await loginPage.goto();
   await loginPage.login(users.invalid.username, users.invalid.password);
   await expect(loginPage.error).toBeVisible();
-  await expect(loginPage.error).toContainText("Username and password do not match");
+  await expect(loginPage.error).toContainText(
+    "Username and password do not match",
+  );
 });
 ```
 
@@ -256,7 +265,9 @@ test.describe("Product Inventory - Sorting", () => {
     await loginPage.goto();
     await loginPage.login(users.standard.username, users.standard.password);
     await inventoryPage.sortProducts("hilo");
-    await expect(inventoryPage.productNames).toContainText("Sauce Labs Fleece Jacket");
+    await expect(inventoryPage.productNames).toContainText(
+      "Sauce Labs Fleece Jacket",
+    );
     await expect(inventoryPage.productPrices).toContainText("$49.99");
   });
 });
@@ -322,13 +333,13 @@ demo-juvare/
 
 ## Related Files
 
-| File | Purpose |
-|------|---------|
-| `fixtures/test.ts` | Registers page objects as fixtures |
-| `pages/BasePage.ts` | Base class for page objects |
-| `pages/LoginPage.ts` | Page-object example |
-| `tests/auth.spec.ts` | POM test example |
-| `tests/product-price-filter.spec.ts` | Refactored POM test example |
+| File                                 | Purpose                            |
+| ------------------------------------ | ---------------------------------- |
+| `fixtures/test.ts`                   | Registers page objects as fixtures |
+| `pages/BasePage.ts`                  | Base class for page objects        |
+| `pages/LoginPage.ts`                 | Page-object example                |
+| `tests/auth.spec.ts`                 | POM test example                   |
+| `tests/product-price-filter.spec.ts` | Refactored POM test example        |
 
 POM is mandatory: fixtures provide page objects, test data is centralized, assertions stay in tests, and tests use page-object locators. Reuse existing code before creating new code. These conventions provide maintainable tests, centralized selectors, typed fixture injection, and consistent, readable tests that are easier to update when the UI changes.
 
