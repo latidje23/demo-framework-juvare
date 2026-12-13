@@ -2,6 +2,8 @@ import { test, expect } from "../fixtures/test";
 import { users } from "./data/users";
 
 test.beforeEach(async ({ loginPage }) => {
+  // Navigate to the login page before each test
+  // This ensures that each test starts from the login page
   await loginPage.goto();
 });
 
