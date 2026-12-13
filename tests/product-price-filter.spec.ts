@@ -25,6 +25,7 @@ test.describe("Product Inventory - Sorting", () => {
     await expect(inventoryPage.sortControl).toHaveValue("hilo");
     await expect(inventoryPage.productPrices).toHaveText(expectedPrices);
     await expect(inventoryPage.productNames.first()).toHaveText("Sauce Labs Fleece Jacket");
-    await expect(inventoryPage.productPrices.first()).toHaveText("$49.99");
+    await expect(inventoryPage.productPrices.first()).toHaveText("$49.99"); 
+    
   });
 });

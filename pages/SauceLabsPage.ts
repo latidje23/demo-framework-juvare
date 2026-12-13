@@ -2,25 +2,25 @@ import { type Locator, type Page } from "@playwright/test";
 import { BasePage } from "./BasePage";
 
 export class SauceLabsPage extends BasePage {
-  readonly menuButton: Locator;
+  readonly openMenuButton: Locator;
   readonly aboutLink: Locator;
-  readonly aiGeneratedCodeMessage: Locator;
+  readonly aiGeneratedCodeText: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.menuButton = page.getByRole("button", { name: "Open Menu" });
+    this.openMenuButton = page.getByRole("button", { name: "Open Menu" });
     this.aboutLink = page.getByRole("link", { name: "About" });
-    this.aiGeneratedCodeMessage = page.getByText(
+    this.aiGeneratedCodeText = page.getByText(
       "Verify AI-generated code at the pace it's written.",
       { exact: true },
     );
   }
 
   async openMenu(): Promise<void> {
-    await this.menuButton.click();
+    await this.openMenuButton.click();
   }
 
-  async openAbout(): Promise<void> {
+  async clickAbout(): Promise<void> {
     await this.aboutLink.click();
   }
-}
+} 
